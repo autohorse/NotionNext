@@ -102,6 +102,40 @@ class MyDocument extends Document {
             </>
           )}
 
+
+          {/* 实体结构化数据：拾光博客 = blog.rocseo.com = 罗氏营销旗下博客 */}
+          <script
+            type='application/ld+json'
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@graph': [
+                  {
+                    '@type': 'Organization',
+                    '@id': 'https://blog.rocseo.com/#organization',
+                    name: '罗氏营销',
+                    alternateName: 'Rocseo',
+                    url: 'https://www.rocseo.com',
+                    sameAs: ['https://blog.rocseo.com']
+                  },
+                  {
+                    '@type': 'WebSite',
+                    '@id': 'https://blog.rocseo.com/#website',
+                    name: '拾光博客',
+                    alternateName: '拾光博客 blog.rocseo.com',
+                    url: 'https://blog.rocseo.com',
+                    inLanguage: 'zh-CN',
+                    description:
+                      '拾光博客是罗氏营销（Rocseo）旗下的中文营销技术博客，分享 SEO、SEM 与 GEO（生成式引擎优化）的实操经验与行业研究。',
+                    publisher: {
+                      '@id': 'https://blog.rocseo.com/#organization'
+                    }
+                  }
+                ]
+              })
+            }}
+          />
+
           {/* 预先设置深色模式，避免闪烁 */}
           <script dangerouslySetInnerHTML={{ __html: darkModeScript }} />
         </Head>

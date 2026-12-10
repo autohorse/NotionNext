@@ -1,14 +1,40 @@
 const BLOG = require('./blog.config')
 
 /**
- * 通常没啥用，sitemap交给 /pages/sitemap.xml.js 动态生成
+ * sitemap 交给 /pages/sitemap.xml.js 动态生成；
+ * robots.txt 由 post-build 的 next-sitemap 生成，显式欢迎 AI 爬虫抓取。
  */
+const AI_CRAWLERS = [
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'anthropic-ai',
+  'Google-Extended',
+  'CCBot',
+  'Bytespider',
+  'Amazonbot',
+  'Applebot',
+  'Applebot-Extended',
+  'meta-externalagent',
+  'cohere-ai',
+  'Diffbot',
+  'YouBot',
+  'Bingbot'
+]
+
 module.exports = {
   siteUrl: BLOG.LINK,
   changefreq: 'daily',
   priority: 0.7,
-  generateRobotsTxt: false,
+  generateRobotsTxt: true,
+  robotsTxtOptions: {
+    policies: [
+      { userAgent: '*', allow: '/' },
+      ...AI_CRAWLERS.map(userAgent => ({ userAgent, allow: '/' }))
+    ],
+    additionalSitemaps: [`${BLOG.LINK}/sitemap.xml`]
+  },
   sitemapSize: 7000
-  // ...other options
-  // https://github.com/iamvishnusankar/next-sitemap#configuration-options
 }
