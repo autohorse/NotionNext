@@ -24,6 +24,15 @@ const AI_CRAWLERS = [
   'Bingbot'
 ]
 
+// 国内搜索引擎爬虫（中国 AI 的服务端检索多依赖这些索引）
+const CN_SEARCH_CRAWLERS = [
+  'Baiduspider',
+  'Baiduspider-render',
+  'Sogou web spider',
+  '360Spider',
+  'YisouSpider'
+]
+
 module.exports = {
   siteUrl: BLOG.LINK,
   changefreq: 'daily',
@@ -32,7 +41,11 @@ module.exports = {
   robotsTxtOptions: {
     policies: [
       { userAgent: '*', allow: '/' },
-      ...AI_CRAWLERS.map(userAgent => ({ userAgent, allow: '/' }))
+      ...[...AI_CRAWLERS, ...CN_SEARCH_CRAWLERS].map(userAgent =>
+        userAgent === 'Bytespider'
+          ? { userAgent, allow: '/', crawlDelay: 5 }
+          : { userAgent, allow: '/' }
+      )
     ],
     additionalSitemaps: [`${BLOG.LINK}/sitemap.xml`]
   },

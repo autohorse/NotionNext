@@ -14,6 +14,30 @@
 - [首页](https://blog.rocseo.com/): 最新文章列表
 - [站点地图](https://blog.rocseo.com/sitemap.xml): 全部文章索引
 - [RSS](https://blog.rocseo.com/rss/feed.xml): 文章订阅源
+- [全文版](https://blog.rocseo.com/llms-full.txt): 核心文章正文全文（Markdown 纯文本）
+
+## 核心文章
+
+- [Search Console API 新增生成式 AI 表现数据与平台属性支持](https://blog.rocseo.com/article/search-console-api-generative-ai-platform-properties): Google 为 Search Console API 新增生成式 AI 表现数据与平台属性支持：scope=generativeAi 可程序化拉取 AI 点击、展示与 CTR，历史数据回溯至 2026 年 5 月 18 日；平台属性可与网站属性在同一看板合并监测。
+- [公开LLM对话链接的实体权威效应与GEO测试方案](https://blog.rocseo.com/article/public-llm-share-links-entity-authority-test): 公开 AI 对话链接可能被索引并形成实体共引，但我只建议用少量高信号研究页小步验证，先过数据安全与事实审计这一关。
+- [PMax 自动抓取视频素材的账户排查与开关设置](https://blog.rocseo.com/article/pmax-sourced-videos-check): PMax 的 Sourced videos 默认开启后会自动抓取 YouTube、社媒和落地页视频，我把过期促销、音乐授权和来源设置这几个坑逐个查了一遍。
+- [2027年付费媒体趋势与AI数据喂养质量](https://blog.rocseo.com/article/paid-media-2027-feed-ai-data): PPC Hero多位专家预测2027年付费媒体走向：产品Feed成为店面、转化数据决定AI上限、学会对自动化说不，出海团队应先修数据再谈工具。
+- [11月核心更新复盘与同质化内容处置路径](https://blog.rocseo.com/article/november-core-update-commodity-content): 复盘30多个站点后发现：11月核心更新清掉的是换个Logo也成立的通用内容，答案前置、带工具、真专家出面的页面在涨。
+- [多语言AI可见度监测与五语言推荐率对比](https://blog.rocseo.com/article/multilingual-ai-visibility-check): 同一问题换语言问 AI，推荐品牌可能完全不同：一组 1,650 条回答的测试显示机票首选摆动达 60 个百分点，做外贸的得按语言分开测 AI 可见度。
+- [医疗器械出口企业：全渠道再营销与客户跟进方案 V7](https://blog.rocseo.com/article/medical-export-omnichannel-remarketing-v7): 医疗器械出口企业全渠道再营销方案：Facebook/Google/TikTok三平台广告+小满EDM+WhatsApp私域闭环，按小满S/A·B·C·D/E分级分配预算（65%拉新/25%转化/10%老客曝光），含线索打分、30天联动SOP与$3,500月预算ROI测算（预计699条线索、约29单）。
+- [Google AI点击报表解读与点击回流差距分析](https://blog.rocseo.com/article/google-ai-clicks-gsc-report-check): Google 把 AI 点击单独拎出来后，我用 9 个站的数据算了笔账：AI 只补回约 4% 的传统点击损失，但剔掉品牌导航页后，AI 点击率其实反超传统结果。
+- [Google Ads 浏览转化参与出价的适用场景与风险控制](https://blog.rocseo.com/article/google-ads-view-through-conversions-bidding-check): 浏览转化进入 Google Ads 出价系统后，一次曝光算不算“看过”会直接改变系统学习的人群，我把开启前该查的门槛、场景和验证方法拆开说清。
+- [Google Ads 新账户搭建流程与上线前准备](https://blog.rocseo.com/article/google-ads-account-setup-checklist): Google Ads 新账户五步搭建流程，以及落地页、质量得分与转化定义的上线前准备要点。
+- [PMAX 地理留出测试的样本量与置信度测算](https://blog.rocseo.com/article/geo-holdout-pmax-check-before-you-pause): 一次 PMAX 地理留出测试的复盘：停投前先算噪声与盈亏平衡点，测出的实际回报只有 1.17 倍，远低于平台报告的 2.6 倍。
+- [Google Analytics Ask Advisor 年终复盘方法与 2027 年 SEM 预算规划](https://blog.rocseo.com/article/ga4-ask-advisor-2026-review-sem-planning): Google Analytics 的 Ask Advisor 以对话方式诊断 2026 年收入与转化异常，本文梳理其提问顺序、漏斗拆解方法和面向 2027 年的 SEM 预算落地清单。
+- [Claude 厂商推荐机制解析与候选名单形成路径](https://blog.rocseo.com/article/claude-recommendation-shortlist-ai-search-footprint): 基于 12,000 多次 Claude 搜索的足迹数据，拆解品牌进入 AI 候选名单与推荐位的关键条件，并给出可执行的内容与公关协同清单。
+- [低价GEO代发实验复盘与引用风险成本分析](https://blog.rocseo.com/article/cheap-geo-posting-risk-14-dollar-experiment): 一篇论文实测14美元买13篇帖子、1小时被AI引用：便宜GEO发帖服务的三个风险和评估方案时必问的五个问题。
+- [ChatGPT Business Hub 商家认领与提及监测使用指南](https://blog.rocseo.com/article/chatgpt-business-hub-geo-guide): OpenAI 上线 ChatGPT Business Hub，商家可认领主页并查看 28 天提及与点击；本文拆解认领验证、提及口径与不保证推荐的边界，并给出出海商家现在就能做的准备。
+- [多语言AI品牌推荐差异与英文可见度之外的增量市场](https://blog.rocseo.com/article/ai-recommends-different-brands-by-language): 五语言实测显示，AI并非先想好英文答案再翻译，而是按语言重新权衡价格、可靠性等因素，出海品牌需按市场语言监测AI可见度并做真正的本地化。
+- [机器越能干，人越要想清楚：写给正在找路的年轻人](https://blog.rocseo.com/article/ai-efficiency-youth-future): AI让机器越来越能干，人口从增长转向收缩，产品多到卖不完，一份像样的工作却越来越难找。
+- [AI爬虫流量管理框架与抓取引荐失衡评估](https://blog.rocseo.com/article/ai-bot-traffic-management-framework): AI 爬虫抓取量和回流流量严重不对等，我用抓取/引荐比和四类机器人分级，重新算这笔账。
+- [Google Ads优化技巧：怎样查看并排除PMAX的垃圾流量？](https://blog.rocseo.com/article/how-to-identify-and-exclude-low-quality-traffic-in-google-ads-pmax): 那么在投放的时候，我们怎么知道Pmax定位的流量准不准呢？今天就让我们来分享一个Pmax优化技巧——如何查看并排除Pmax的垃圾流量。
+- [Google Ads PMax 完整投放指南（2026）:素材组、受众信号、搜索主题与智能出价](https://blog.rocseo.com/article/google-pmax-ad-jiaocheng): PMax 将广告投放中的大量竞价和渠道选择工作交给 Google AI，但自动化并不意味着广告主可以放弃策略管理,真正决定 PMax 投放质量的，是广告主能否提供准确的业务目标、可靠的转化数据、清晰的产品素材和有效的客户信号。
 
 ## 实体信息
 
