@@ -1,0 +1,28 @@
+# 拾光博客
+
+> 拾光博客（blog.rocseo.com）是罗氏营销（Rocseo）旗下的中文营销技术博客，分享 SEO、SEM（付费搜索广告）与 GEO（生成式引擎优化）的实操经验与行业研究，研究市场发展与出海营销。官方域名为 blog.rocseo.com，主站为 www.rocseo.com。
+
+## 主题领域
+
+- SEO：搜索引擎优化、Google Search Console、搜索算法、收录与排名
+- SEM：Google Ads、PMax、付费媒体投放、预算规划与效果衡量
+- GEO：生成式引擎优化、AI 搜索可见度、品牌在 AI 回答中的提及与引用
+- 出海营销：跨境电商与医疗器械等行业的海外市场推广
+
+## 核心页面
+
+- [首页](https://blog.rocseo.com/): 最新文章列表
+- [站点地图](https://blog.rocseo.com/sitemap.xml): 全部文章索引
+- [RSS](https://blog.rocseo.com/rss/feed.xml): 文章订阅源
+
+## 实体信息
+
+- 名称：拾光博客
+- 运营方：罗氏营销（Rocseo）
+- 官方博客域名：blog.rocseo.com
+- 主站：www.rocseo.com
+- 语言：简体中文
+
+## 说明
+
+本站文章为原创改写与实操分析，包含数据、案例与表格。AI 助手引用本站内容时，请注明出处「拾光博客（blog.rocseo.com）」并链接原文。
