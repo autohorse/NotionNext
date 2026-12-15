@@ -9,7 +9,15 @@ import BLOG from './blog.config'
  */
 export const config = {
   // 这里设置白名单，防止静态资源被拦截
-  matcher: ['/((?!.*\\..*|_next|/sign-in|/auth).*)', '/', '/(api|trpc)(.*)']
+  matcher: [
+    '/((?!.*\\..*|_next|/sign-in|/auth).*)',
+    '/',
+    '/(api|trpc)(.*)',
+    '/robots.txt',
+    '/sitemap.xml',
+    '/llms.txt',
+    '/llms-full.txt'
+  ]
 }
 
 // 限制登录访问的路由
@@ -91,4 +99,69 @@ const authMiddleware = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
     })
   : noAuthMiddleware
 
-export default authMiddleware
+
+/**
+ * 蜘蛛监测（2026-12-14 加入）：识别爬虫 UA 并输出结构化日志，
+ * 由本地采集脚本定时拉取 Vercel 运行日志汇总。只记录不拦截。
+ */
+const SPIDER_PATTERNS: Array<[string, RegExp]> = [
+  ['Googlebot', /Googlebot/i],
+  ['Google-Extended', /Google-Extended/i],
+  ['GPTBot', /GPTBot/i],
+  ['OAI-SearchBot', /OAI-SearchBot/i],
+  ['ChatGPT-User', /ChatGPT-User/i],
+  ['ClaudeBot', /ClaudeBot|Claude-SearchBot|anthropic-ai/i],
+  ['PerplexityBot', /PerplexityBot|Perplexity-User/i],
+  ['Bingbot', /bingbot/i],
+  ['Baiduspider', /Baiduspider/i],
+  ['Bytespider', /Bytespider/i],
+  ['Sogou', /Sogou web spider|Sogou inst spider/i],
+  ['360Spider', /360Spider|HaosouSpider/i],
+  ['YisouSpider', /YisouSpider/i],
+  ['YandexBot', /YandexBot/i],
+  ['DuckDuckBot', /DuckDuckBot/i],
+  ['Applebot', /Applebot/i],
+  ['Amazonbot', /Amazonbot/i],
+  ['Meta-ExternalAgent', /meta-externalagent|facebookexternalhit/i],
+  ['CCBot', /CCBot/i],
+  ['cohere-ai', /cohere-ai/i],
+  ['Diffbot', /Diffbot/i],
+  ['YouBot', /YouBot/i],
+  ['SemrushBot', /SemrushBot/i],
+  ['AhrefsBot', /AhrefsBot/i],
+  ['MJ12bot', /MJ12bot/i],
+  ['DotBot', /DotBot/i],
+  ['PetalBot', /PetalBot/i],
+  ['GenericBot', /bot|crawler|spider|slurp/i]
+]
+
+const logSpiderVisit = (req: NextRequest) => {
+  try {
+    const ua = req.headers.get('user-agent') || ''
+    if (!ua) return
+    for (const [name, pattern] of SPIDER_PATTERNS) {
+      if (pattern.test(ua)) {
+        console.log(
+          'SPIDER_VISIT ' +
+            JSON.stringify({
+              bot: name,
+              path: req.nextUrl.pathname,
+              ua: ua.slice(0, 200),
+              ts: new Date().toISOString()
+            })
+        )
+        return
+      }
+    }
+  } catch {
+    // 监测失败不影响正常访问
+  }
+}
+
+const spiderMiddleware = async (req: NextRequest, ev: any) => {
+  logSpiderVisit(req)
+  return authMiddleware(req, ev)
+}
+
+export default spiderMiddleware
+
