@@ -136,34 +136,6 @@ const SPIDER_PATTERNS: Array<[string, RegExp]> = [
 ]
 
 
-const recordSpiderToRedis = (bot: string, path: string, ts: string) => {
-  try {
-    const url =
-      process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL
-    const token =
-      process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN
-    if (!url || !token) return
-    const day = ts.slice(0, 10)
-    const commands = [
-      ['HINCRBY', 'spider:total', bot, '1'],
-      ['HINCRBY', `spider:day:${day}`, bot, '1'],
-      ['HSET', 'spider:last', bot, ts],
-      ['LPUSH', 'spider:recent', JSON.stringify({ bot, path, ts })],
-      ['LTRIM', 'spider:recent', '0', '499']
-    ]
-    // fire-and-forget，不阻塞响应
-    fetch(`${url}/pipeline`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(commands)
-    }).catch(() => {})
-  } catch {
-    // 监测失败不影响正常访问
-  }
-}
 
 const logSpiderVisit = (req: NextRequest) => {
   try {
@@ -181,7 +153,6 @@ const logSpiderVisit = (req: NextRequest) => {
               ts
             })
         )
-        recordSpiderToRedis(name, req.nextUrl.pathname, ts)
         return
       }
     }
