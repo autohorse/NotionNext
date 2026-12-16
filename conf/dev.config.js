@@ -8,8 +8,9 @@ module.exports = {
   BACKGROUND_LIGHT: '#eeeeee', // use hex value, don't forget '#' e.g #fffefc
   BACKGROUND_DARK: '#000000', // use hex value, don't forget '#'
 
-  // Redis 缓存数据库地址
-  REDIS_URL: process.env.REDIS_URL || '',
+  // Redis 缓存数据库地址（禁用：Upstash 蜘蛛监测注入的 REDIS_URL 会劫持站点缓存，
+  // 其免费套餐暂停后缓存读写重试导致文章页 504 与构建失败；蜘蛛计数已停写）
+  REDIS_URL: '',
 
   // 未设置 ENABLE_CACHE 时：build/export 默认开启；next dev 下 NODE_ENV=development 也默认开启，便于本地命中 file+memory 缓存。
   // 若不想用缓存，请在 .env.local 中设置 ENABLE_CACHE=false（字符串即可）。
