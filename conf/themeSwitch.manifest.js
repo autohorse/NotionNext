@@ -265,6 +265,15 @@ export const THEME_SWITCH_MANIFEST = {
       { key: 'GAME_COLOR_PRIMARY', cssVar: '--game-color-primary', label: '主色', defaultValue: '#22c55e' }
     ]
   },
+  shiguang: {
+    name: '拾光博客',
+    summary: 'Digital Marketing Blog 风格：卡片网格、New 角标与转化区块。',
+    cover: '',
+    coverWebp: '',
+    palette: [
+      { key: 'SHIGUANG_COLOR_PRIMARY', cssVar: '--shiguang-color-primary', label: '主色', defaultValue: '#f26522' }
+    ]
+  },
   example: {
     name: 'Example',
     summary: '示例与演示向默认骨架。',
@@ -364,6 +373,7 @@ const THEME_CONFIGS = {
   commerce: commerceConfig,
   endspace: endspaceConfig,
   example: exampleConfig,
+  shiguang: shiguangConfig,
   fukasawa: fukasawaConfig,
   fuwari: fuwariConfig,
   game: gameConfig,
@@ -606,6 +616,7 @@ import claudeConfig from '@/themes/claude/config'
 import commerceConfig from '@/themes/commerce/config'
 import endspaceConfig from '@/themes/endspace/config'
 import exampleConfig from '@/themes/example/config'
+import shiguangConfig from '@/themes/shiguang/config'
 import fukasawaConfig from '@/themes/fukasawa/config'
 import fuwariConfig from '@/themes/fuwari/config'
 import gameConfig from '@/themes/game/config'
